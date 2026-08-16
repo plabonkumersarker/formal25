@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary in Context</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --text: #1f2328;
+    --text-muted: #6b7280;
+    --border: #e8e6e1;
+    --accent: #9a3324;
+    --accent-soft: #fbeeec;
+    --shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  [data-theme="dark"] {
+    --bg: #16181c;
+    --surface: #1e2127;
+    --text: #e9e8e5;
+    --text-muted: #9a9fa8;
+    --border: #2c2f36;
+    --accent: #e0836f;
+    --accent-soft: #2c211f;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+  }
+
+  .bn { font-family: 'Noto Serif Bengali', serif; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 44px 24px 20px;
+  }
+
+  .title-block h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .title-block p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  #themeToggle {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease, transform 0.15s ease;
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+  }
+  #themeToggle:hover { transform: scale(1.06); }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  .entry {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 30px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .entry-top {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .num {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .sentence {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.35rem;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+
+  .highlight {
+    color: var(--accent);
+    font-weight: 700;
+    background: var(--accent-soft);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  .meaning-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    margin-top: 4px;
+    border-top: 1px solid var(--border);
+  }
+
+  .meaning-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .meaning-text {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 32px 18px 16px; }
+    .title-block h1 { font-size: 1.6rem; }
+    .entry { padding: 22px 20px; }
+    .sentence { font-size: 1.15rem; }
+    .meaning-text { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body data-theme="light">
+
+<header>
+  <div class="title-block">
+    <h1>Vocabulary in Context</h1>
+    <p>25 words · read each sentence, then check the meaning below</p>
+  </div>
+  <button id="themeToggle" aria-label="Toggle theme">🌙</button>
+</header>
+
+<main id="list"></main>
+
+<script>
+  const data = [
+    { "id": 1, "word": "Catalyst", "bn_meaning": "অনুঘটক", "sentence": "Financial inclusion can act as a catalyst for sustainable economic growth." },
+    { "id": 2, "word": "Imperative", "bn_meaning": "অপরিহার্য/আবশ্যিক", "sentence": "Digitalization is no longer a luxury; it has become an economic imperative." },
+    { "id": 3, "word": "Paramount", "bn_meaning": "সর্বোচ্চ/সর্বাগ্রগণ্য", "sentence": "Ensuring cybersecurity is of paramount importance for central banks today." },
+    { "id": 4, "word": "Ubiquitous", "bn_meaning": "সর্বব্যাপী/সর্বত্র বিদ্যমান", "sentence": "AI technology is becoming ubiquitous across all major financial services." },
+    { "id": 5, "word": "Exacerbate", "bn_meaning": "বাড়িয়ে তোলা/আরও খারাপ করা", "sentence": "Uncontrolled inflation will further exacerbate income inequality in developing nations." },
+    { "id": 6, "word": "Mitigation", "bn_meaning": "প্রশমন/উপশম", "sentence": "Strategic risk management is crucial for the mitigation of financial losses." },
+    { "id": 7, "word": "Paradigm shift", "bn_meaning": "মৌলিক দৃষ্টিভঙ্গির পরিবর্তন", "sentence": "The rise of fintech represents a fundamental paradigm shift in modern banking." },
+    { "id": 8, "word": "Impede", "bn_meaning": "বাধা দেওয়া/ব্যাহত করা", "sentence": "Bureaucratic complexity often serves to impede foreign direct investment." },
+    { "id": 9, "word": "Resilient", "bn_meaning": "স্থিতিস্থাপক/সহনশীল", "sentence": "Building a resilient macro-economic framework requires long-term planning." },
+    { "id": 10, "word": "Multi-faceted", "bn_meaning": "বহুমুখী/বহুমাত্রিক", "sentence": "Climate change is a multi-faceted problem that demands global cooperation." },
+    { "id": 11, "word": "Manifestation", "bn_meaning": "প্রকাশ/বহিঃপ্রকাশ", "sentence": "Currency depreciation is merely a manifestation of deeper fiscal deficits." },
+    { "id": 12, "word": "Precursor", "bn_meaning": "পূর্বসূরি/পূর্বশর্ত", "sentence": "Sustained investment in human capital is a vital precursor to economic development." },
+    { "id": 13, "word": "Repercussion", "bn_meaning": "প্রতিক্রিয়া/নেতিবাচক প্রভাব", "sentence": "The geopolitical conflict will have severe economic repercussions worldwide." },
+    { "id": 14, "word": "Viable", "bn_meaning": "টেকসই/কার্যকর/লাভজনক", "sentence": "Renewable energy is the only viable alternative to fossil fuels in the long run." },
+    { "id": 15, "word": "Stagnation", "bn_meaning": "স্থবিরতা", "sentence": "Lack of structural reforms leads to long-term economic stagnation." },
+    { "id": 16, "word": "Pivotal", "bn_meaning": "কেন্দ্রীয়/গুরুত্বপূর্ণ", "sentence": "Central banks play a pivotal role in regulating market liquidity." },
+    { "id": 17, "word": "Undermine", "bn_meaning": "দুর্বল করে দেওয়া/ক্ষুণ্ণ করা", "sentence": "High non-performing loans continuously undermine the stability of the banking sector." },
+    { "id": 18, "word": "Harness", "bn_meaning": "সদ্ব্যবহার করা/কাজে লাগানো", "sentence": "Developing nations must harness the power of digital innovation to boost growth." },
+    { "id": 19, "word": "Unprecedented", "bn_meaning": "অভূতপূর্ব/নজিরবিহীন", "sentence": "Global financial markets are currently facing unprecedented volatility." },
+    { "id": 20, "word": "Cornerstone", "bn_meaning": "ভিত্তিপ্রস্তর/মূল ভিত্তি", "sentence": "Transparency is the cornerstone of good governance and institutional trust." },
+    { "id": 21, "word": "Pave the way for", "bn_meaning": "পথ প্রশস্ত করা", "sentence": "Comprehensive structural reforms will pave the way for a more sustainable economic future." },
+    { "id": 22, "word": "In tandem with", "bn_meaning": "একযোগে/সমন্বয়ে", "sentence": "To control inflation effectively, monetary policy must work in tandem with fiscal measures." },
+    { "id": 23, "word": "Bear the brunt of", "bn_meaning": "প্রধান ধকল/চাপ সহ্য করা", "sentence": "Low-income demographics inevitably bear the brunt of extreme economic downturns." },
+    { "id": 24, "word": "At the expense of", "bn_meaning": "ক্ষতিসাধন করে/মূল্যে", "sentence": "Rapid industrial growth should never come at the expense of environmental stability." },
+    { "id": 25, "word": "A delicate balancing act", "bn_meaning": "সূক্ষ্ম ভারসাম্য রক্ষার কাজ", "sentence": "Regulating central bank interest rates during inflation is a delicate balancing act." }
+  ];
+
+  function escapeHtml(str) {
+    return String(str)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  }
+
+  function escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  const list = document.getElementById('list');
+  list.innerHTML = data.map(item => {
+    const escapedSentence = escapeHtml(item.sentence);
+    const escapedWord = escapeHtml(item.word);
+    const highlighted = escapedSentence.replace(
+      new RegExp(escapeRegex(escapedWord), 'i'),
+      match => `<span class="highlight">${match}</span>`
+    );
+    return `
+      <div class="entry">
+        <div class="entry-top">
+          <span class="num">${item.id}.</span>
+          <span class="sentence">${highlighted}</span>
+        </div>
+        <div class="meaning-row">
+          <span class="meaning-label">Meaning</span>
+          <span class="meaning-text">${escapeHtml(item.bn_meaning)}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const themeToggle = document.getElementById('themeToggle');
+  const body = document.body;
+  function setTheme(theme) {
+    body.setAttribute('data-theme', theme);
+    themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('vocab-theme', theme);
+  }
+  themeToggle.addEventListener('click', () => {
+    const current = body.getAttribute('data-theme');
+    setTheme(current === 'dark' ? 'light' : 'dark');
+  });
+  const savedTheme = localStorage.getItem('vocab-theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  setTheme(savedTheme);
+</script>
+
+</body>
+</html>
